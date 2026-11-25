@@ -1,4 +1,5 @@
-﻿using System.Data.OleDb;
+﻿using OpenAI.Realtime;
+using System.Data.OleDb;
 using TASHPAV11.App_Code;
 using TASHPAV11.HModel;
 using TASHPAV11.Model;
@@ -81,7 +82,8 @@ namespace TASHPAV11.Mapping
             Person.Name,
             Courses.Credits,
             Student.Marks,
-            Courses.CourseName
+            Courses.CourseName,
+            Courses.CId
             
         FROM
            ( (Courses
@@ -112,7 +114,7 @@ namespace TASHPAV11.Mapping
                         
                         CourseName = reader["CourseName"].ToString(),               
                         Credits = reader["Credits"] != DBNull.Value ? int.Parse(reader["Credits"].ToString()) : 0,
-                        
+                        CId = int.Parse(reader["CId"].ToString())
                     };
                     course.person = new Person
                     {
@@ -129,6 +131,21 @@ namespace TASHPAV11.Mapping
                 courses.Add(course);
             }
             return courses;
+        }
+        public int UpdateStudentMarks(int StudentId, int CourseToShow, int NewMarks)
+        {
+            const string sql = @"UPDATE Student
+            SET Marks = ?
+            WHERE SId = ? AND CourseId = ? ;  ";
+            using var connection = new OleDbConnection(connectionString);
+            using var command = new OleDbCommand(sql, connection);
+            command.Parameters.AddWithValue("?", NewMarks);
+            command.Parameters.AddWithValue("?", StudentId);
+            command.Parameters.AddWithValue("?", CourseToShow);
+            connection.Open();
+             int success = command.ExecuteNonQuery(); 
+           
+            return success;
         }
     }
 }

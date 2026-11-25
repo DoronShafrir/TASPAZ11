@@ -19,8 +19,8 @@
         <form method="post" asp-page-handler="ShowCourseByTeacher">
             <button type="submit" value="Add Course" class="btn btn-primary">Show Students by Course</button>
         </form>
-        <form method="post" asp-page-handler="ShowDeleteCourse">
-            <button type="submit" value="Delete Course" class="btn btn-primary">Change Add Marks</button>
+        <form method="post" asp-page-handler="ShowCourseByTeacherToChamgeMarks">
+            <button type="submit" value="Delete Course" class="btn btn-primary">Change  or Add Marks</button>
         </form>
     </div>
 
@@ -28,7 +28,7 @@
 @* Show table of course to the specific Teacher *@
 <div class="button-container">
     <div class="row">
-        <div id="CourseTable" style="@Model.display_list">
+        <div id="CourseTable" style=@Model.views[0]>
             @if (Model.courseList != null && Model.courseList.Count > 0)
             {
 
@@ -54,9 +54,9 @@
         </div>
     </div>
 </div>
-@* This view show all students in a specific course *@
+@* This view show ruller to choose the specific course to render the students *@
 <form method="post" asp-page-handler="RenderStudentsBycourse">
-    <div id="show_input" style="@Model.show_students">
+    <div id="show_input" style=@Model.views[1]>
         <label for="CourseToShow">Choose a course to show:</label>
         <select name="CourseToShow" id="CourseToShow" class="input_field">
             @foreach (var course in Model.courseList)
@@ -66,18 +66,18 @@
                 </option>
             }
         </select>
-    </div>
-    <div>
-        <button type="submit" value="Show Students" id="ShowStudents" style="@Model.show_button">
+        <br />
+        <button type="submit" value="Show Students" ]>
             Show by Student
         </button>
     </div>
 
 </form>
-@* Show table of course to the specific Teacher *@
+@* Show table of course to the specific Teacher that chosen from the ruller *@
 <div class="button-container">
     <div class="row">
-        <div id="CourseTable" style="@Model.display_student">
+        <div id="CourseTable" style=@Model.views[2]>
+
             @if (Model.courseList != null && Model.courseList.Count > 0)
             {
 
@@ -101,5 +101,71 @@
                 </table>
             }
         </div>
+    </div>
+</div>
+
+
+@* This view show all students in a specific course to change Marks *@
+<form method="post" asp-page-handler="RenderStudentsBycourseChangeMarks">
+    <div id="show_input" style=@Model.views[3]>
+
+        <label for="CourseToShow">Choose a course to show:</label>
+        <select name="CourseToShow" id="CourseToShow" class="input_field">
+            @foreach (var course in Model.courseList)
+            {
+                <option value="@course.course.CId">
+                    Course Name: @course.course.CourseName &nbsp&nbsp&nbsp&nbsp Course Number: @course.course.CourseNumber &nbsp&nbsp&nbsp&nbsp Teacher: @course.person.Name
+                </option>
+            }
+        </select>
+        <br />
+        <button type="submit" value="Show Students">
+            Show by Student to change marks
+        </button>
+    </div>
+
+</form>
+@* Show table of course to the specific Teacher to change marks *@
+
+<div class="row">
+    <div style=@Model.views[4]>
+        
+
+            @if (Model.courseList != null && Model.courseList.Count > 0)
+            {
+
+                <table class='table table-bordered table-striped fw-bold'>
+                    <tr>                       
+                        <th style="width: 10%;"> ID</th>
+                        <th style="width: 20%;">Student Name</th>
+                        <th style="width: 15%;">Course Credits</th>
+                        <th style="width: 15%;">Marks </th>
+                        <th style="width: 30%;">Marks to change </th>
+                        
+                    </tr>
+
+                    @foreach (var course in Model.courseList)
+                    {
+                        <tr>                            
+                            <td>@course.person.Id</td>
+                            <td>@course.person.Name</td>
+                            <td>@course.course.Credits</td>
+                            <td>@course.student.Marks</td>
+                            <td>
+                            <form method="post" asp-page-handler="ChangeMarks">
+                                <input type="hidden" name="CourseToShow" value="@course.course.CId" />
+                                <input type="hidden" name="StudentId" value="@course.person.Id" />
+                                <input type="number" name="NewMarks" value="@course.student.Marks" min="0" max="100" />
+                                <button type="submit" value="change marks"
+                                        onclick="return confirm('Are you sure you want to change');">
+                                    change marks
+                                </button>
+                                 </form>
+                            </td>
+                        </tr>
+                    }
+                </table>
+            }
+       
     </div>
 </div>
