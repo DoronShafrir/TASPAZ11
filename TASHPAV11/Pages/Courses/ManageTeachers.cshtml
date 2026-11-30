@@ -1,0 +1,147 @@
+﻿@page
+@model TASHPAV11.Pages.Courses.ManageTeachersModel
+@{
+}
+@* <script src="~/js/Courses.js"></script> *@
+@{
+    var sessionAdmin = HttpContext.Session.GetString("Admin");
+    var sessionTeacher = HttpContext.Session.GetString("Teacher");
+    if (sessionAdmin != "Admin" && sessionTeacher != "Teacher")
+    {
+        Response.Redirect("/Index");
+    }
+}
+
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between gap-3">
+        <form method="get" asp-page-handler="RenderTeachers">
+            <button type="submit" value="Show All Courses" class="btn btn-primary">Show All Teachers</button>
+        </form>
+        <form method="post" asp-page-handler="ShowAddTeacher">
+            <button type="submit" value="Add Course" class="btn btn-primary">Add Teacher</button>
+        </form>
+        <form method="post" asp-page-handler="ShowDeleteCourse">
+            <button type="submit" value="Delete Course" class="btn btn-primary">Assign Teacher</button>
+        </form>
+
+    </div>
+</div>
+
+
+<div id="CourseTable" style="@Model.views[0]">
+
+    @if (Model.courseList != null && Model.courseList.Count > 0)
+    {
+        <table class='table table-bordered table-striped fw-bold'>
+            <tr>
+                <th style="width: 10%;"> ID</th>
+                <th style="width: 30%;">Teacher Name </th>
+                <th style="width: 30%;">Teacher SurName </th>
+                <th style="width: 30%;">Teacher Expertise</th>
+                <th style="width: 30%;">Course Name</th>
+                <th style="width: 20%;">Course Number</th>
+
+            </tr>
+
+            @foreach (var teacher in Model.courseList)
+            {
+                <tr>
+                    <td>@teacher.person.Id</td>
+                    <td>@teacher.person.Name</td>
+                    <td>@teacher.person.FName</td>
+                    <td>@teacher.teacher.Expertise</td>
+                    <td>@teacher.course.CourseName</td>
+                    <td>@teacher.course.CId</td>
+                </tr>
+            }
+
+        </table>
+    }
+</div>
+@* <div class="button-container">
+    <div class="row">
+        @* Add Teacher  *@
+<div>
+    <form method="post" asp-page-handler="InsertTeacher" ">
+        <div id="active_input" style="@Model.views[1]">
+            <table>
+                <tr>
+                    <th style="width: 20%;"> Teacher's Name</th>
+                    <th style="width: 20%;">Teacher's' SurName </th>
+                    <th style="width: 30%;">Teacher's' Expertise</th>
+                    <th style="width: 10%;">Apply Course Id</th>
+
+
+                </tr>
+                <tr>
+                    <td>
+                        <input type="text" asp-for="newTeacher.person.Name" class="input_field"
+                               placeholder="Teacher's Name" />
+                    </td>
+                    <td>
+                        <input type="text" asp-for="newTeacher.person.FName" class="input_field"
+                               placeholder="Teacher's Surname" />
+                    </td>
+                    <td>
+                        <input type="text" asp-for="newTeacher.teacher.Expertise" class="input_field"
+                               placeholder="Teacher's Expertise" />
+                    </td>
+                    <td>
+                        <input type="text" asp-for="newTeacher.course.CId" class="input_field"
+                               placeholder="Course ID" />
+                    </td>
+                </tr>
+            </table>
+
+            <button type="submit" value="Insert" style="@Model.views[1]">
+                Insert
+            </button>
+            <div style="color: red; font-size: 1.0em; position: absolute">
+            </div>
+        </form>
+        <div class="alert-danger">@Model.insertMSG</div>       
+    </div>
+    @* Delete part *@
+    @*  <form method="post" asp-page-handler="DeleteCourse">
+        <div id="delete_input" style="@Model.views[3]">
+            <label for="CourseToDelete">Choose a course to delete:</label>
+            <select name="CourseToDelete" id="CourseTodelet" class="input_field">
+                @foreach (var course in @Model.List)
+                {
+                    <option value="@course.course.CId">
+                        Course Name: @course.course.CourseName &nbsp&nbsp&nbsp&nbsp Course Number: @course.course.CourseNumber &nbsp&nbsp&nbsp&nbsp Teacher: @course.person.Name
+                    </option>
+                }
+            </select>
+
+
+
+
+
+
+
+
+        </div> *@
+  @*       <div>
+            <button type="submit" value="Delete" id="deleteButton" style="@Model.deleteButton">
+                Delete
+            </button>
+            <div style="color: red; font-size: 1.0em; position: absolute">
+                @Model.deleteMSG
+            </div>
+        </div>
+    </form>
+    <form method="post" asp-page-handler="Explain">
+        <button type="submit" class="btn btn-primary">
+            Explain with AI
+        </button>
+    </form>
+
+
+
+
+
+
+
+</div> *@ 

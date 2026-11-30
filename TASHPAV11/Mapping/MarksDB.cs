@@ -9,6 +9,7 @@ namespace TASHPAV11.Mapping
     public class MarksDB
     {
         private readonly string connectionString = Imp_Data.ConString;
+        // Method to select all courses by teacherId and optionally by courseId
         public CourseWithPersonList SelectAllByTeacher(int teacherId, int courseId)
         {
             CourseWithPersonList courses = new CourseWithPersonList();

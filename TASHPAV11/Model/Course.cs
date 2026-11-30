@@ -1,6 +1,6 @@
 ﻿namespace TASHPAV11.Model
 {
-    public class Course 
+    public class Course : Person
     {
         public int CId { get; set; }
         public string CourseName { get; set; }

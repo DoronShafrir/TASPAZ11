@@ -4,7 +4,7 @@ using System.Data.OleDb;
 using System.Data.SqlClient;
 using System.Linq.Expressions;
 using System.Security.Cryptography;
-using System.Transactions;
+
 using TASHPAV11.App_Code;
 using TASHPAV11.HModel;
 using TASHPAV11.Model;
@@ -15,14 +15,11 @@ namespace TASHPAV11.Mapping
     public class CoursesDB
     {
         private readonly string connectionString = Imp_Data.ConString;
-
+        // Select all courses 
         public CourseWithPersonList SelectAll()
         {
             CourseWithPersonList courses = new CourseWithPersonList();
-            //const string sql = "SELECT  Courses.CId, Courses.CourseName, Courses.CourseNumber, Person.Name," +
-            //                    " Courses.Prerequisites_1, Courses.Prerequisites_2, Courses.Prerequisites_3, Courses.Credits, Courses.MathReq, Courses.ComuterReq, Courses.AdvancedSelection" +
-            //                    " FROM  ( ( CourseTeacher LEFT JOIN [Courses] ON [Courses].[CId] = [CourseTeacher].[CourseId] )" +
-            //                    " LEFT JOIN [Person] ON [CourseTeacher].[TeacherId] = [Person].[Id] );";
+            
             const string sql = @"SELECT  Courses.CId,
     Courses.CourseName,
     Courses.CourseNumber,
@@ -102,8 +99,7 @@ FROM
                 ; // course already exists
 
             }
-             connection.Close();
-             
+             connection.Close();            
 
 
             connection.Open();

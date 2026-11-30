@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using TASHPAV11.Mapping;
-using TASHPAV11.Model;
+using TASHPAV11.HModel;
 
 
 namespace TASHPAV11.Pages.Courses

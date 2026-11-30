@@ -23,9 +23,9 @@ namespace TASHPAV11.Pages.Courses
         [BindProperty]
         public string deleteMSG { get; set; }
         public CourseWithPersonList List { get; set; } = new CourseWithPersonList();
-        public Course course { get; set; } = new Course();
+        public Teacher course { get; set; } = new Teacher();
         [BindProperty]
-        public Course dCourse { get; set; }
+        public Teacher dCourse { get; set; }
         [BindProperty]
         public CourseWithPerson newCourse { get; set; }
 
