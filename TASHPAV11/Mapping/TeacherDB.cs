@@ -1,4 +1,5 @@
 ﻿using System.Data.OleDb;
+using System.Security.Cryptography;
 using TASHPAV11.App_Code;
 using TASHPAV11.HModel;
 using TASHPAV11.Model;
@@ -23,14 +24,14 @@ namespace TASHPAV11.Mapping
             Courses.CourseNumber,
             Teacher.TId
         FROM
-            ((Courses
-            LEFT JOIN CourseTeacher
-                ON Courses.CId = CourseTeacher.CourseId)
-            LEFT JOIN Person
-                ON CourseTeacher.TeacherId = Person.Id)
-            LEFT JOIN Teacher
-                ON CourseTeacher.TeacherId = Teacher.TId 
-            Where Teacher.TId is not null";
+             ((Courses
+    INNER JOIN CourseTeacher
+        ON Courses.CId = CourseTeacher.CourseId)
+    INNER JOIN Person
+        ON CourseTeacher.TeacherId = Person.Id)
+    INNER JOIN Teacher
+        ON CourseTeacher.TeacherId = Teacher.TId
+        ORDER BY Person.Id ASC;";
 
             using var connection = new OleDbConnection(connectionString);
             using var command = new OleDbCommand(sql, connection);
@@ -81,7 +82,8 @@ namespace TASHPAV11.Mapping
 
             try
             {
-                string sql1 = $"Insert INTO Teacher (TId, Expertise) VALUES ( {personId}, ?) ; ";
+                string sql1 = $"INSERT INTO Teacher (TId, Expertise) SELECT {personId}, ? FROM Person WHERE Person.Id = 19 "+
+                    $"AND not EXISTS ( SELECT TId FROM Teacher WHERE Teacher.TId = {personId} ); ";
 
                 using (OleDbCommand cmd = new OleDbCommand(sql1, connection, transaction))
                 {
@@ -95,10 +97,10 @@ namespace TASHPAV11.Mapping
 
 
                 //@@IDENTITY returns the last AutoNumber value generated on the current database connection
-                using (OleDbCommand cmd = new OleDbCommand("SELECT @@IDENTITY", connection, transaction))
-                {
-                     teacherId = Convert.ToInt32(cmd.ExecuteScalar());
-                }
+                //using (OleDbCommand cmd = new OleDbCommand("SELECT @@IDENTITY", connection, transaction))
+                //{
+                //     teacherId = Convert.ToInt32(cmd.ExecuteScalar());
+                //}
                 string sql2 = $"Insert INTO CourseTeacher (CourseId, TeacherId) VALUES (?, {personId});";
 
                 using (OleDbCommand cmd = new OleDbCommand(sql2, connection, transaction))
