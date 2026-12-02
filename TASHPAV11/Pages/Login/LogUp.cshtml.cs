@@ -5,6 +5,7 @@ using System.Data;
 using System.Data.OleDb;
 using System.Data.SqlClient;
 using TASHPAV11.App_Code;
+using TASHPAV11.Mapping;
 using TASHPAV11.Model;
 
 namespace TASHPAV11.Pages.Login
@@ -23,14 +24,16 @@ namespace TASHPAV11.Pages.Login
         public void OnGet()
         {
         }
-        public IActionResult OnPost(string Name, string FName, string UserName, string Password)
+        public IActionResult OnPost()
         {
             // בדיקה אם קיים שם משתמש
             string connectionString = Imp_Data.ConString;
             OleDbConnection con = new(connectionString);
-            // בניית פקודת SQL
-            string SQLStr = $"SELECT * FROM [Person] WHERE [UserName] = '{person.UserName}'";
+            // בניית פקודת SQL            
+            //string SQLStr = $"SELECT * FROM [Person] WHERE [UserName] = '{person.UserName}'";
+            string SQLStr = $"SELECT * FROM [Person] WHERE [UserName] = ?;";
             OleDbCommand cmd = new(SQLStr, con);
+            cmd.Parameters.AddWithValue("?", person.UserName);
 
             // בניית DataSet
             DataSet ds = new DataSet();
@@ -40,7 +43,9 @@ namespace TASHPAV11.Pages.Login
             adapter.Fill(ds, "names");
 
             int count = ds.Tables[0].Rows.Count;
-            if (count > 0)
+            // בדיקה אם קיים שם משתמש
+            if (count > 0 &&
+            PasswordSecurity.VerifyPassword(ds.Tables[0].Rows[0]["HashedPassword"].ToString(), person.Password))
             {
                 //msg.Style.Add("color", "red");
                 msg = "User Name has been taken, try another one";
@@ -51,6 +56,7 @@ namespace TASHPAV11.Pages.Login
 
                 // בניית השורה להוספה
                 DataRow dr = ds.Tables["names"].NewRow();
+                string HashedPassword = PasswordSecurity.HashPassword(person.Password);
 
                 try
                 {
@@ -58,7 +64,7 @@ namespace TASHPAV11.Pages.Login
                     dr["Name"] = person.Name;
                     dr["FName"] = person.FName;
                     dr["UserName"] = person.UserName;
-                    dr["Password"] = person.Password;
+                    dr["HashedPassword"] = HashedPassword;
                     bool aaa = confirmation;
                     //dr["Admin"] = bool.Parse('0');
                     //dr["Teacher"] = bool.Parse('0');

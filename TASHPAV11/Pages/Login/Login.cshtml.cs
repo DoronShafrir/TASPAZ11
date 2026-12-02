@@ -5,14 +5,10 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using System;
 using System.Data;
 using System.Data.OleDb;
-
 using TASHPAV11.App_Code;
 using TASHPAV11.Mapping;
-
 using TASHPAV11.Model;
 
-//using System.Data.SqlClient;
-//using Tashpa11.Model;
 
 namespace TASHPAV11.Pages.Login
 {
@@ -29,12 +25,13 @@ namespace TASHPAV11.Pages.Login
             string connectionString = Imp_Data.ConString;
             
             OleDbConnection con = new(connectionString);
-            
+
             // בניית פקודת SQL
-            string SQLStr = $"SELECT * FROM [Person] WHERE [UserName] = ? AND [Password] = ?;";
+            //string SQLStr = $"SELECT * FROM [Person] WHERE [UserName] = ? AND [Password] = ?;";
+            string SQLStr = $"SELECT * FROM [Person] WHERE [UserName] = ?;";
             OleDbCommand cmd = new(SQLStr, con);
             cmd.Parameters.AddWithValue("?", userName);
-            cmd.Parameters.AddWithValue("?", password);
+            //cmd.Parameters.AddWithValue("?", password);
 
 
             // בניית DataSet
@@ -46,7 +43,8 @@ namespace TASHPAV11.Pages.Login
             adapter.Fill(ds, "names");
 
             int count = ds.Tables[0].Rows.Count;
-            if (count > 0)
+            if (count > 0 &&
+            PasswordSecurity.VerifyPassword(ds.Tables[0].Rows[0]["HashedPassword"].ToString(), password))
 
             {
 
@@ -76,6 +74,7 @@ namespace TASHPAV11.Pages.Login
             }                       
 
         }
+        // This method hashes all passwords in the database that are not already hashed.
         public void OnPostHashAllPasswords()
         {
             string connectionString = Imp_Data.ConString;
