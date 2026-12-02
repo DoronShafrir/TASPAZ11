@@ -28,12 +28,15 @@
 
                             <div class="mb-3 form-text text-danger " id="msgBox">
                             @Model.msg
-                            </div>
-                            <div class="check">
-                                Check Something
-                            </div>
+                            </div>                          
 
                         </form>
-                    <div>
+                    </div>
+                @* button to hash all passwords in the database. This is useful for security purposes, as it ensures that all passwords are stored in a secure hashed 
+                format rather than plain text. *@
+                    @* <form method="post" asp-page-handler="HashAllPasswords">
+                        <button type="submit" class="btn btn-primary">Hash All Passwords</button>
+                    </form> *@
+
             </div>
         </div>

@@ -1,14 +1,16 @@
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System;
 using System.Data;
 using System.Data.OleDb;
-using System.Security.Cryptography;
+
 using TASHPAV11.App_Code;
+using TASHPAV11.Mapping;
 
 using TASHPAV11.Model;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+
 //using System.Data.SqlClient;
 //using Tashpa11.Model;
 
@@ -71,11 +73,19 @@ namespace TASHPAV11.Pages.Login
             {
                 msg = "Wrong username or password";
                 return Page();
-            }
-                        
+            }                       
 
         }
-        
+        public void OnPostHashAllPasswords()
+        {
+            string connectionString = Imp_Data.ConString;
+            // Call the method to hash all passwords
+            int updated = ConvertPaswwords.UpdatePasswordHashes(connectionString);
+            // Optionally, you can set a message to indicate success
+            msg = updated > 0 ? "All passwords have been hashed successfully." 
+                : "No passwords were updated.";
+            
+        }
 
 
     }
