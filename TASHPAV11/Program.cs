@@ -1,7 +1,11 @@
+using TASHPAV11.Mapping;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+
+builder.Services.AddScoped<CoursesDB>();
 
 builder.Services.AddSingleton<AIService>(sp =>
     new AIService(

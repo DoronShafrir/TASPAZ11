@@ -2,6 +2,10 @@
 @model TASHPAV11.Pages.Admin.AIChatModel
 @{
 }
+using TASHPAV11.HModel;
+using TASHPAV11.Model;
+using TASHPAV11.Mapping;
+
 <div class="container mt-4">
 
     <h3>Ask OpenAI</h3>
@@ -35,3 +39,28 @@
     }
 
 </div>
+<form asp-page-handler="AISuggestAssignment" method="post">
+
+    <button type="submit" class="btn btn-primary mt-3">Suggest Assignment</button>
+    @if (Model.RAnswer != null)
+    {
+        <table class='table table-bordered table-striped fw-bold'>
+            <tr>
+                <th style="width: 5%;"> TeacherID</th>
+                <th style="width: 5%;">Course Id</th>
+                <th style="width: 5%;">Match Score</th>
+                <th style="width: 75%;">Reason </th>
+            </tr>
+
+            @foreach (var a in Model.RAnswer.Assignments)
+            {
+                <tr>
+                    <td>@a.TeacherId</td>
+                    <td>@a.CourseId</td>
+                    <td>@a.MatchScore</td>
+                    <td>@a.Reason   </td>
+                </tr>
+            }
+        </table>
+    }
+</form>
